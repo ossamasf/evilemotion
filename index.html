@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVIL EMOTION - Analyse Intelligence Émotionnelle</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Background Animé -->
+        <div class="background-animation">
+            <div class="floating-shape shape-1"></div>
+            <div class="floating-shape shape-2"></div>
+            <div class="floating-shape shape-3"></div>
+        </div>
+
+        <div class="main-card">
+            <!-- Header -->
+            <header class="app-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>EVIL EMOTION</h1>
+                        <span>AI Emotional Intelligence</span>
+                    </div>
+                </div>
+                <div class="progress-indicator">
+                    <div class="progress-step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <span>Questionnaire</span>
+                    </div>
+                    <div class="progress-step" data-step="2">
+                        <div class="step-number">2</div>
+                        <span>Voix</span>
+                    </div>
+                    <div class="progress-step" data-step="3">
+                        <div class="step-number">3</div>
+                        <span>Résultats</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Étape 1: Questionnaire -->
+            <section id="questionnaire-section" class="app-section active">
+                <div class="section-header">
+                    <h2>Questionnaire Émotionnel</h2>
+                    <p>Évaluez votre état émotionnel actuel sur une échelle de 0 à 10</p>
+                </div>
+
+                <div class="questions-grid">
+                    <div class="question-card" data-emotion="stress">
+                        <div class="question-header">
+                            <i class="fas fa-heartbeat"></i>
+                            <h3>Niveau de Stress</h3>
+                        </div>
+                        <div class="slider-container">
+                            <input type="range" id="stress" min="0" max="10" value="5" class="emotion-slider">
+                            <div class="slider-labels">
+                                <span>Calme</span>
+                                <span>Très stressé</span>
+                            </div>
+                        </div>
+                        <div class="slider-value">
+                            <span id="stress-value">5</span>
+                        </div>
+                    </div>
+
+                    <div class="question-card" data-emotion="anger">
+                        <div class="question-header">
+                            <i class="fas fa-fire"></i>
+                            <h3>Intensité de la Colère</h3>
+                        </div>
+                        <div class="slider-container">
+                            <input type="range" id="anger" min="0" max="10" value="5" class="emotion-slider">
+                            <div class="slider-labels">
+                                <span>Paisible</span>
+                                <span>Furieux</span>
+                            </div>
+                        </div>
+                        <div class="slider-value">
+                            <span id="anger-value">5</span>
+                        </div>
+                    </div>
+
+                    <div class="question-card" data-emotion="anxiety">
+                        <div class="question-header">
+                            <i class="fas fa-wind"></i>
+                            <h3>Niveau d'Anxiété</h3>
+                        </div>
+                        <div class="slider-container">
+                            <input type="range" id="anxiety" min="0" max="10" value="5" class="emotion-slider">
+                            <div class="slider-labels">
+                                <span>Serein</span>
+                                <span>Anxieux</span>
+                            </div>
+                        </div>
+                        <div class="slider-value">
+                            <span id="anxiety-value">5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="next-to-voice" class="btn btn-primary btn-lg">
+                    <span>Continuer vers l'analyse vocale</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </section>
+
+            <!-- Étape 2: Enregistrement Vocal -->
+            <section id="voice-section" class="app-section">
+                <div class="section-header">
+                    <h2>Analyse Vocale</h2>
+                    <p>Parlez naturellement pendant 20 à 60 secondes pour l'analyse émotionnelle</p>
+                </div>
+
+                <div class="voice-container">
+                    <div class="voice-visualization">
+                        <div class="visualizer" id="visualizer">
+                            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                            <div class="bar"></div>
+                        </div>
+                        <div class="timer-container">
+                            <div class="timer-circle">
+                                <svg class="progress-ring" width="120" height="120">
+                                    <circle class="progress-ring-circle" stroke="url(#gradient)" stroke-width="4" fill="transparent" r="52" cx="60" cy="60"/>
+                                </svg>
+                                <span id="timer">00:00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recording-controls">
+                        <button id="record-btn" class="btn btn-record">
+                            <i class="fas fa-microphone"></i>
+                            <span>Commencer l'enregistrement</span>
+                        </button>
+                        <button id="stop-btn" class="btn btn-stop" disabled>
+                            <i class="fas fa-stop"></i>
+                            <span>Arrêter</span>
+                        </button>
+                    </div>
+
+                    <div class="audio-preview" id="audio-preview" style="display: none;">
+                        <audio id="audio-playback" controls></audio>
+                    </div>
+
+                    <button id="analyze-btn" class="btn btn-analyze" disabled>
+                        <i class="fas fa-robot"></i>
+                        <span>Analyser avec l'IA</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Étape 3: Dashboard -->
+            <section id="dashboard-section" class="app-section">
+                <div class="section-header">
+                    <h2>Votre Profil Émotionnel</h2>
+                    <p>Analyse complète basée sur vos réponses et votre voix</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Score Principal -->
+                    <div class="score-hero">
+                        <div class="score-main">
+                            <div class="score-circle">
+                                <div class="score-progress">
+                                    <svg class="score-ring" width="200" height="200">
+                                        <circle class="score-ring-background" stroke="#e9ecef" stroke-width="8" fill="transparent" r="90" cx="100" cy="100"/>
+                                        <circle class="score-ring-progress" stroke="url(#scoreGradient)" stroke-width="8" fill="transparent" r="90" cx="100" cy="100" pathLength="100"/>
+                                    </svg>
+                                    <div class="score-text">
+                                        <span id="global-score">--</span>
+                                        <small>/100</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="score-info">
+                                <h3 id="score-title">Score Émotionnel</h3>
+                                <p id="score-description">En attente d'analyse...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Détails des Émotions -->
+                    <div class="emotions-breakdown">
+                        <h3>Détail des Émotions</h3>
+                        <div class="emotion-bars">
+                            <div class="emotion-bar">
+                                <div class="emotion-info">
+                                    <span class="emotion-name">Stress</span>
+                                    <span class="emotion-value" id="detail-stress">--</span>
+                                </div>
+                                <div class="bar-container">
+                                    <div class="bar-fill" data-value="0" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="emotion-bar">
+                                <div class="emotion-info">
+                                    <span class="emotion-name">Colère</span>
+                                    <span class="emotion-value" id="detail-anger">--</span>
+                                </div>
+                                <div class="bar-container">
+                                    <div class="bar-fill" data-value="0" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="emotion-bar">
+                                <div class="emotion-info">
+                                    <span class="emotion-name">Anxiété</span>
+                                    <span class="emotion-value" id="detail-anxiety">--</span>
+                                </div>
+                                <div class="bar-container">
+                                    <div class="bar-fill" data-value="0" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recommandations -->
+                    <div class="recommendations-card">
+                        <div class="card-header">
+                            <i class="fas fa-lightbulb"></i>
+                            <h3>Recommandations Personnalisées</h3>
+                        </div>
+                        <div id="recommendations-list" class="recommendations-list">
+                            <div class="recommendation-skeleton">
+                                <div class="skeleton-line"></div>
+                                <div class="skeleton-line"></div>
+                                <div class="skeleton-line"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Historique -->
+                    <div class="history-card">
+                        <div class="card-header">
+                            <i class="fas fa-history"></i>
+                            <h3>Historique des Analyses</h3>
+                        </div>
+                        <div id="history-list" class="history-list">
+                            <!-- L'historique sera généré ici -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="new-analysis" class="btn btn-outline">
+                        <i class="fas fa-redo"></i>
+                        <span>Nouvelle Analyse</span>
+                    </button>
+                    <button id="export-btn" class="btn btn-primary">
+                        <i class="fas fa-download"></i>
+                        <span>Exporter le Rapport</span>
+                    </button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- SVG pour les gradients -->
+    <svg width="0" height="0">
+        <defs>
+            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#667eea" />
+                <stop offset="100%" stop-color="#764ba2" />
+            </linearGradient>
+            <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#ff6b6b" />
+                <stop offset="50%" stop-color="#ffd93d" />
+                <stop offset="100%" stop-color="#6bcf7f" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <script src="script.js"></script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
